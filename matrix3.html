@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Матриця цілей: Григорій та Ірина</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #1a202c;
+            margin: 0;
+            padding: 20px;
+            padding-bottom: 50px;
+        }
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 30px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .matrix {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .column {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid #4299e1;
+        }
+        .column-header {
+            text-align: center;
+            font-size: 1.6em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #2b6cb0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .cell {
+            background-color: #f7fafc;
+            border: 1px solid #edf2f7;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .cell h3 {
+            margin-top: 0;
+            color: #4a5568;
+            font-size: 1.05em;
+            border-left: 4px solid #4299e1;
+            padding-left: 10px;
+        }
+        .input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        input[type="text"] {
+            flex-grow: 1;
+            padding: 10px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input[type="text"]:focus {
+            border-color: #4299e1;
+        }
+        button {
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+        button:hover { opacity: 0.8; }
+        
+        .add-btn {
+            background-color: #4299e1;
+            color: white;
+            padding: 10px 18px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        li {
+            background: white;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            gap: 10px;
+        }
+        .task-text {
+            flex-grow: 1;
+            word-break: break-word;
+        }
+        .task-done {
+            text-decoration: line-through;
+            color: #a0aec0;
+            background-color: #f7fafc;
+        }
+        .btn-group {
+            display: flex;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+        .done-btn {
+            background-color: #48bb78;
+            color: white;
+            padding: 5px 10px;
+            font-size: 0.85em;
+        }
+        .delete-btn {
+            background-color: #e2e8f0;
+            color: #4a5568;
+            padding: 5px 10px;
+            font-size: 0.85em;
+        }
+        .delete-btn:hover { background-color: #cbd5e0; }
+
+        /* Стилі для архіву */
+        details.archive {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+        details.archive summary {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #4a5568;
+            cursor: pointer;
+            outline: none;
+            user-select: none;
+            padding: 5px 0;
+        }
+        .archive-list {
+            margin-top: 15px;
+            border-top: 1px solid #edf2f7;
+            padding-top: 15px;
+        }
+        .archive-list li {
+            background: #f7fafc;
+            color: #4a5568;
+            border-style: dashed;
+        }
+        .archive-info {
+            font-size: 0.8em;
+            color: #718096;
+            display: block;
+            margin-top: 4px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Спільна Матриця Цілей</h1>
+    
+    <div class="matrix">
+        
+        <div class="column">
+            <div class="column-header">Григорій БИШЕВЕЦЬ</div>
+            
+            <div class="cell">
+                <h3>Від себе для себе</h3>
+                <div class="input-group">
+                    <input type="text" id="input-g1" placeholder="Що я планую зробити?">
+                    <button class="add-btn" onclick="addTask('g1')">+</button>
+                </div>
+                <ul id="list-g1"></ul>
+            </div>
+
+            <div class="cell">
+                <h3>Від Ірини для мене</h3>
+                <div class="input-group">
+                    <input type="text" id="input-g2" placeholder="Що Ірина просить зробити?">
+                    <button class="add-btn" onclick="addTask('g2')">+</button>
+                </div>
+                <ul id="list-g2"></ul>
+            </div>
+        </div>
+
+        <div class="column" style="border-top-color: #48bb78;">
+            <div class="column-header" style="color: #2f855a;">БЛИЗНЮК Ірина</div>
+            
+            <div class="cell">
+                <h3 style="border-left-color: #48bb78;">Від себе для себе</h3>
+                <div class="input-group">
+                    <input type="text" id="input-i1" placeholder="Що Ірина планує?">
+                    <button class="add-btn" style="background-color: #48bb78;" onclick="addTask('i1')">+</button>
+                </div>
+                <ul id="list-i1"></ul>
+            </div>
+
+            <div class="cell">
+                <h3 style="border-left-color: #48bb78;">Від Григорія для Ірини</h3>
+                <div class="input-group">
+                    <input type="text" id="input-i2" placeholder="Що я прошу Ірину зробити?">
+                    <button class="add-btn" style="background-color: #48bb78;" onclick="addTask('i2')">+</button>
+                </div>
+                <ul id="list-i2"></ul>
+            </div>
+        </div>
+
+    </div>
+
+    <details class="archive">
+        <summary>📁 Архів виконаних цілей</summary>
+        <ul class="archive-list" id="archive-list"></ul>
+    </details>
+
+</div>
+
+<script>
+    // Тепер архів зберігає об'єкти { text: "...", origin: "g1" }
+    let state = JSON.parse(localStorage.getItem('matrixTasks_V5')) || {
+        cells: {
+            g1: [], g2: [], i1: [], i2: []
+        },
+        archive: []
+    };
+
+    // Словник для перекладу id ячейки у зрозумілий текст для попередження
+    const originNames = {
+        'g1': 'Григорієм (від себе для себе)',
+        'g2': 'Іриною для Григорія',
+        'i1': 'Іриною (від себе для себе)',
+        'i2': 'Григорієм для Ірини'
+    };
+
+    function save() {
+        localStorage.setItem('matrixTasks_V5', JSON.stringify(state));
+    }
+
+    function addTask(id) {
+        const input = document.getElementById('input-' + id);
+        const text = input.value.trim();
+        if (text) {
+            state.cells[id].push({ text: text, status: 'active' });
+            input.value = '';
+            save();
+            renderAll();
+        }
+    }
+
+    function deleteTask(id, index) {
+        state.cells[id].splice(index, 1);
+        save();
+        renderAll();
+    }
+
+    function markDone(id, index) {
+        const currentDoneIndex = state.cells[id].findIndex(t => t.status === 'done');
+        
+        if (currentDoneIndex !== -1) {
+            // Тепер ми запам'ятовуємо, звідки прийшла ціль
+            state.archive.push({
+                text: state.cells[id][currentDoneIndex].text,
+                origin: id
+            });
+            state.cells[id].splice(currentDoneIndex, 1);
+            
+            if (currentDoneIndex < index) {
+                index--;
+            }
+        }
+        
+        state.cells[id][index].status = 'done';
+        save();
+        renderAll();
+    }
+
+    // Нова функція для видалення з архіву з попередженням
+    function deleteFromArchive(index) {
+        const item = state.archive[index];
+        const originText = originNames[item.origin] || 'невідомо ким';
+        
+        const isConfirmed = confirm(
+            "Ви точно впевнені, що хочете назавжди видалити цю ціль з архіву?\n\n" +
+            "Ціль: " + item.text + "\n" +
+            "Поставлена: " + originText
+        );
+
+        if (isConfirmed) {
+            state.archive.splice(index, 1);
+            save();
+            renderAll();
+        }
+    }
+
+    function renderCell(id) {
+        const ul = document.getElementById('list-' + id);
+        ul.innerHTML = '';
+        
+        state.cells[id].forEach((task, index) => {
+            const li = document.createElement('li');
+            
+            if (task.status === 'done') {
+                li.className = 'task-done';
+                li.innerHTML = `
+                    <span class="task-text">${task.text}</span>
+                    <div class="btn-group">
+                        <button class="delete-btn" onclick="deleteTask('${id}', ${index})">❌</button>
+                    </div>
+                `;
+            } else {
+                li.innerHTML = `
+                    <span class="task-text">${task.text}</span>
+                    <div class="btn-group">
+                        <button class="done-btn" onclick="markDone('${id}', ${index})">✔ Виконано</button>
+                        <button class="delete-btn" onclick="deleteTask('${id}', ${index})">❌</button>
+                    </div>
+                `;
+            }
+            ul.appendChild(li);
+        });
+    }
+
+    function renderArchive() {
+        const ul = document.getElementById('archive-list');
+        if (state.archive.length === 0) {
+            ul.innerHTML = '<li>Архів поки порожній...</li>';
+            return;
+        }
+        
+        ul.innerHTML = state.archive.map((item, index) => {
+            const originText = originNames[item.origin] || '';
+            return `
+            <li>
+                <div class="task-text">
+                    ${item.text}
+                    <span class="archive-info">Поставлена: ${originText}</span>
+                </div>
+                <div class="btn-group">
+                    <button class="delete-btn" onclick="deleteFromArchive(${index})">❌ Видалити</button>
+                </div>
+            </li>
+        `}).reverse().join(''); 
+    }
+
+    function renderAll() {
+        ['g1', 'g2', 'i1', 'i2'].forEach(id => renderCell(id));
+        renderArchive();
+    }
+
+    ['g1', 'g2', 'i1', 'i2'].forEach(id => {
+        document.getElementById('input-' + id).addEventListener('keypress', e => {
+            if (e.key === 'Enter') addTask(id);
+        });
+    });
+
+    renderAll();
+</script>
+
+</body>
+</html>
